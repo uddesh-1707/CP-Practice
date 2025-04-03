@@ -1,0 +1,90 @@
+// 04/04/2025
+// https://codeforces.com/contest/1914/problem/D
+
+#include <bits/stdc++.h>
+using namespace std;
+ # define int long long 
+
+// int main(){
+// 	int t;
+// 	cin >> t;
+// 	while(t--){
+// 		int n;
+// 		cin >> n;
+// 		vector<int> a(n) , b(n) , c(n);
+//         for(int i = 0;i<n;i++){
+//             cin >> a[i];
+//         }
+//         for(int i = 0;i<n;i++){
+//             cin >> b[i];
+            
+//         }
+//         for(int i = 0;i<n;i++){
+//             cin >> c[i];
+//         } 
+//         int ans = 0;
+//         ans += *max_element(a.begin(),a.end());
+
+//          int val1 = distance(a.begin(), max_element(a.begin(),a.end()));
+//          b.erase(b.begin()+val1);
+//          c.erase(c.begin()+val1);
+//          ans += *max_element(b.begin(),b.end());
+//         int val2 = distance(b.begin(), max_element(b.begin(),b.end()));
+//         c.erase(c.begin()+val2);
+//         ans += *max_element(c.begin(),c.end());
+//         cout<<ans<<"\n";
+//         // for(int i = 0;i<b.size();i++){
+//         //     cout<<b[i]<<" ";
+//         // }
+        
+// 	}
+// 	return 0;
+// } 
+int32_t main(){
+    int t;
+    cin >> t;
+    while(t--){
+        int n;
+		cin >> n;
+		vector<pair<int,int>> a(n) , b(n) , c(n);
+        for(int i = 0;i<n;i++){
+            cin >> a[i].first;
+            a[i].second=i;
+        }
+        for(int i = 0;i<n;i++){
+            cin >> b[i].first;
+            b[i].second=i;
+            
+        }
+        for(int i = 0;i<n;i++){
+            cin >> c[i].first;
+            c[i].second=i;
+
+        } 
+        sort(a.begin(),a.end());
+        sort(b.begin(),b.end());
+        sort(c.begin(),c.end());
+        reverse(a.begin(),a.end());
+        reverse(b.begin(),b.end());
+        reverse(c.begin(),c.end());
+        int ans = 0 , sum;
+        for(int i = 0;i<3;i++){
+            for(int j = 0;j<3;j++){
+                for(int k = 0;k<3;k++){
+                    if(a[i].second!=b[j].second&&b[j].second!=c[k].second&&a[i].second!=c[k].second){
+                        sum = a[i].first+b[j].first+c[k].first;
+                        ans = max(ans,sum);
+                    }
+
+                }
+            }
+        }
+        cout<<ans<<"\n";
+    }
+    return 0;
+}
+// here we can almost take max element from each array but 
+// they 3 must not be at same position 
+// as we have to keep sum max (that's why previous wala not work)
+// we just need to iterate over maximum three elements from each array 
+// so that we will not miss maximum ones 
