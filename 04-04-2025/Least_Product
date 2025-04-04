@@ -1,0 +1,35 @@
+// 04/04/2025
+// https://codeforces.com/contest/1917/problem/A
+
+#include <bits/stdc++.h>
+using namespace std;
+# define int long long 
+
+int32_t main(){
+	int t;
+	cin >> t;
+	while(t--){
+		int n;
+        cin >> n;
+        vector<int> v(n);
+        for(int i = 0;i<n;i++) cin >> v[i];
+        bool is_zero = false; int negative = 0;
+        for(int i = 0;i<n;i++){
+            if(v[i]==0){
+                is_zero = true;
+                break;
+            }
+            if(v[i]<0) negative++;
+        }
+       // int ans = distance(v.begin(),min_element(v.begin(),v.end()));
+        if(is_zero){
+            cout<<0<<"\n";
+        } else if(negative%2==0) {
+            cout<<1<<"\n";
+            cout<<1<<" "<<0<<"\n";
+        } else {
+            cout<<0<<"\n";
+        }
+	}
+	return 0;
+}
