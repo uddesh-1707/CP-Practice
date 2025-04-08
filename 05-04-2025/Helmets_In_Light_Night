@@ -1,0 +1,60 @@
+// 05/04/2025
+// https://codeforces.com/problemset/problem/1876/A
+
+#include <bits/stdc++.h>
+using namespace std;
+# define int long long 
+
+bool cmp(pair<int, int> a, pair<int, int> b) {
+    return a.second < b.second;
+}
+int32_t main(){
+	int t;
+	cin >> t;
+	while(t--){
+		int n , p;
+        cin >> n >> p;
+        vector<pair<int,int>> m(n);
+        for(int i = 0;i<n;i++){
+            cin >> m[i].first;
+        }
+        for(int i = 0;i<n;i++){
+            cin >> m[i].second;
+        }
+        sort(m.begin(),m.end(),cmp);
+        int total = 1 , curr = 0;
+        int ans = p;
+        while(total<n){
+            while(total < n){
+                if(m[curr].second < p && m[curr].first > 0){
+                    m[curr].first--;           
+                    ans += m[curr].second;      
+                    total++;
+                } else {
+                    ans += p;
+                    total++;
+                }
+            
+                if(m[curr].first == 0){
+                    curr++;
+                }
+            }
+            
+        }
+        cout<<ans<<"\n";
+        
+	}
+	return 0;
+} 
+// if want to avoid that and want to do sort on second element in pair 
+// do this 
+/*
+        vector<pair<int,int>> m(n);
+        for(int i = 0;i<n;i++){
+            cin >> m[i].second;
+        }
+        for(int i = 0;i<n;i++){
+            cin >> m[i].first;
+        }
+        sort(m.begin(),m.end());
+ then inner logic also changes where to use .first and .second*/
