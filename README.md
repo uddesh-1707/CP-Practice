@@ -1,2 +1,2 @@
 # CP-Practice
-Daily track of solving coding problems
+Only doing this because I WANT TO BE THE BEST && SEE HER HAPPY
