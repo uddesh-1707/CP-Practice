@@ -1,2 +1,2 @@
 # CP-Practice
-Only doing this because I WANT TO BE THE BEST && SEE HER HAPPY :) 
+I want to be Master on CodeForces Someday 
