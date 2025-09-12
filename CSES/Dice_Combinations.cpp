@@ -53,6 +53,34 @@ void rutu() {
    
 }
 
+// Optimized code in space
+// complexity
+
+void rutu1()
+{
+    int n;
+    cin >> n;
+    iv(a, n);
+    // See it as dp[0] = 1
+    vector<int> prev = {1};
+    for (int i = 1; i <= n ; i++){
+        int current = 0;
+
+        // dp[i] is summation of all previous 6 states
+        for(auto j : prev){
+            current = (current+j)%MOD;
+        }
+        prev.push_back(current);
+
+        // greater than 6 size i.e remove first element
+        if(prev.size() > 6){
+            prev.erase(prev.begin());
+        }
+    }
+    // see it as  dp[n]
+    cout << prev.back() << '\n';
+}
+
 int32_t main() {
     int t = 1;
     //cin >> t;
