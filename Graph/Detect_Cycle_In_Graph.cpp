@@ -38,7 +38,7 @@ bool dfs(int vertex , int parent)
             // cycle detected
             return true;
         // vertex is parent of child
-        isLoopExists = dfs(child , vertex);
+        isLoopExists |= dfs(child , vertex);
         /*
         Take action on child after exiting
         child node
