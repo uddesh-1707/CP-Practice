@@ -1,3 +1,5 @@
+// 20/10/2025
+// https://usaco.org/index.php?page=viewproblem2&cpid=987
 #include <bits/stdc++.h>
 using namespace std;
 #define int long long
