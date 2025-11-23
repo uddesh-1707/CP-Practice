@@ -1,5 +1,5 @@
-// 09/09/2025
-// https://cses.fi/problemset/task/1072/
+// 22/11/2025
+// https://cses.fi/problemset/task/1635
 #include <bits/stdc++.h>
 using namespace std;
 #define int long long
@@ -19,16 +19,24 @@ using vv = vector<vector<int>>;
 
 void rutu()
 {
-    int n;
-    cin >> n;
-    cout << 0 << '\n';
-    for (int i = 2; i <= n; i++)
+    int n, x;
+    cin >> n >> x;
+    iv(a, n);
+    v dp(x + 1, 0);
+    // dp[i] is sum of coins value using coins in arrya a till i
+    dp[0] = 1;
+    for (int i = 1; i <= x; i++)
     {
-        int positive = i * i;
-        // cout << (i*i) * (i*i - 1)/2 - (4 * (i - 1) * (i - 2)) << '\n';
-        cout << (positive) * (positive - 1) / 2 - (4 * (i - 1) * (i - 2)) << '\n';
+        for (int j = 0; j < n; j++)
+        {
+            if (i - a[j] >= 0)
+            {
+                dp[i] = (dp[i] + dp[i - a[j]]) % MOD;
+            }
+        }
     }
-    cout << '\n';
+
+    cout << dp[x] << '\n';
 }
 
 int32_t main()
