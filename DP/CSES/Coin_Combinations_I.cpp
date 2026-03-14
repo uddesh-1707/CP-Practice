@@ -1,46 +1,57 @@
-// 22/11/2025
+// 14/03/2026
 // https://cses.fi/problemset/task/1635
 #include <bits/stdc++.h>
 using namespace std;
-#define int long long
-#define f(i, a, b) for (int i = a; i < b; i++)
-#define iv(v, n)      \
-    vector<int> v(n); \
+using ll = long long;
+
+#define f(i, a, b) for (ll i = a; i < b; i++)
+#define iv(v, n)     \
+    vector<ll> v(n); \
     f(i, 0, n) cin >> v[i];
-#define ivv(name, n, m)                          \
-    vector<vector<int>> name(n, vector<int>(m)); \
+#define ivv(name, n, m)                        \
+    vector<vector<ll>> name(n, vector<ll>(m)); \
     f(i, 0, n) f(j, 0, m) cin >> name[i][j];
 #define yes cout << "YES\n"
 #define no cout << "NO\n"
-const int MOD = 1e9 + 7;
+const ll MOD = 1e9 + 7;
+#define INF 1e18
 
-using v = vector<int>;
-using vv = vector<vector<int>>;
+using v = vector<ll>;
+using vv = vector<vector<ll>>;
+
+const ll N = 100;
+ll a[N], n, x;
 
 void rutu()
 {
-    int n, x;
     cin >> n >> x;
-    iv(a, n);
-    v dp(x + 1, 0);
-    // dp[i] is sum of coins value using coins in arrya a till i
-    dp[0] = 1;
-    for (int i = 1; i <= x; i++)
+    f(i, 0, n)
     {
-        for (int j = 0; j < n; j++)
+        cin >> a[i];
+    }
+    // dp[i] --> number of ways to reach sum i
+    ll dp[x + 1];
+    for (ll i = 0; i <= x; i++)
+    {
+        dp[i] = 0;
+    }
+    dp[0] = 1;
+    for (ll i = 1; i <= x; i++)
+    {
+        f(j, 0, n)
         {
             if (i - a[j] >= 0)
-            {
                 dp[i] = (dp[i] + dp[i - a[j]]) % MOD;
-            }
         }
     }
-
     cout << dp[x] << '\n';
 }
-
-int32_t main()
+int main()
 {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    // freopen("angry.in", "r", stdin);
+    // freopen("angry.out", "w", stdout);
     int t = 1;
     // cin >> t;
     while (t--)
